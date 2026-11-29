@@ -3,46 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Rhetoric of Precision — Longevity Simulator</title>
+<title>The Rhetoric of Precision — Editorial Simulator</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:24px 16px;background:#FAF8F5;color:#141414;font-family:'Inter',sans-serif;display:flex;justify-content:center}
-.container{max-width:820px;width:100%;background:#FFF;border:1px solid #141414;padding:34px}
-.eyebrow{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#6B665F;margin-bottom:8px}
-h2{margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;line-height:1.1}
-p.sub{margin:0 0 24px;color:#524E48;font-size:.9rem;line-height:1.6}
-.tabs{display:flex;border-top:1px solid #141414;border-bottom:1px solid #E2DDD5;margin-bottom:22px;gap:22px;flex-wrap:wrap}
-.tab{background:none;color:#78736A;border:none;border-bottom:2px solid transparent;padding:12px 2px;cursor:pointer;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.tab.active{color:#141414;border-bottom:2px solid #141414}
+body{margin:0;padding:28px 16px;background:#0B0B0B;color:#F5F1EB;font-family:'Inter',sans-serif;display:flex;justify-content:center}
+.container{max-width:820px;width:100%;background:#111111;border:1px solid #2E2A25;padding:36px}
+.eyebrow{font-size:.66rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#C8A97E;margin-bottom:10px}
+h2{margin:0 0 10px;font-family:'Bodoni Moda',serif;font-size:2.3rem;font-weight:500;line-height:1.08;letter-spacing:-.01em;color:#F5F1EB}
+p.sub{margin:0 0 26px;color:#A8A196;font-size:.88rem;line-height:1.65;max-width:650px}
+.tabs{display:flex;border-top:1px solid #2E2A25;border-bottom:1px solid #2E2A25;margin-bottom:24px;gap:26px;flex-wrap:wrap}
+.tab{background:none;color:#7D776E;border:none;border-bottom:1.5px solid transparent;padding:13px 2px;cursor:pointer;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;transition:.2s}
+.tab:hover{color:#F5F1EB}
+.tab.active{color:#C8A97E;border-bottom:1.5px solid #C8A97E}
 .panel{display:none}.panel.active{display:block}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#FAF8F5;padding:16px 18px;border:1px solid #E2DDD5;margin-bottom:18px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:22px;background:#0B0B0B;padding:18px 20px;border:1px solid #2E2A25;margin-bottom:20px}
 @media(max-width:600px){.controls{grid-template-columns:1fr}}
-label{display:flex;justify-content:space-between;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#524E48;margin-bottom:8px}
-label span{color:#141414}
-input[type=range]{width:100%;accent-color:#141414;cursor:pointer}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #141414;border-bottom:1px solid #141414;margin-bottom:18px}
-.stat{padding:12px 14px;border-right:1px solid #E2DDD5}.stat:last-child{border:none}
-.slabel{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#78736A}
-.sval{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;margin-top:4px}
-.sval.warn{color:#A63A2B}.sval.ok{color:#3D5A45}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:6px;background:#FAF8F5;padding:16px;border:1px solid #E2DDD5;min-height:110px}
-.dot{height:18px;background:#4E6E58}.dot.flagged{background:#B84A39}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px;flex-wrap:wrap}
-button.act{background:#141414;color:#FFF;border:1px solid #141414;padding:9px 16px;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-button.act:hover{background:#FFF;color:#141414}
-.leg{display:flex;gap:16px;font-size:.75rem;color:#524E48;align-items:center}
-.leg i{display:inline-block;width:11px;height:11px;margin-right:6px}
-canvas{width:100%;height:230px;background:#FAF8F5;border:1px solid #E2DDD5;display:block}
-.note{margin-top:18px;font-size:.86rem;color:#3F3B36;line-height:1.6;border-top:1px solid #E2DDD5;padding-top:12px}
-.note strong{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:#141414}
+label{display:flex;justify-content:space-between;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#A8A196;margin-bottom:9px}
+label span{color:#C8A97E}
+input[type=range]{width:100%;accent-color:#C8A97E;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2E2A25;border-bottom:1px solid #2E2A25;margin-bottom:20px}
+.stat{padding:14px 16px;border-right:1px solid #2E2A25}.stat:last-child{border:none}
+.slabel{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:#7D776E}
+.sval{font-family:'Bodoni Moda',serif;font-size:1.85rem;font-weight:500;margin-top:4px;color:#F5F1EB}
+.sval.warn{color:#D45D5D}.sval.ok{color:#8AA899}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:6px;background:#0B0B0B;padding:18px;border:1px solid #2E2A25;min-height:112px}
+.dot{height:18px;background:#5C7A6B}.dot.flagged{background:#C94A4A}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap}
+button.act{background:transparent;color:#F5F1EB;border:1px solid #C8A97E;padding:10px 18px;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.2s}
+button.act:hover{background:#C8A97E;color:#0B0B0B}
+.leg{display:flex;gap:18px;font-size:.74rem;letter-spacing:.04em;color:#A8A196;align-items:center}
+.leg i{display:inline-block;width:10px;height:10px;margin-right:6px}
+canvas{width:100%;height:230px;background:#0B0B0B;border:1px solid #2E2A25;display:block}
+.note{margin-top:20px;font-size:.85rem;color:#B8B1A6;line-height:1.65;border-top:1px solid #2E2A25;padding-top:14px}
+.note strong{font-family:'Bodoni Moda',serif;font-size:1.05rem;font-style:italic;color:#C8A97E;font-weight:500}
 </style>
 </head>
 <body>
 <div class="container">
   <div class="eyebrow">Interactive Quantitative Audit &bull; Signal vs. Noise</div>
   <h2>The Rhetoric of Precision</h2>
-  <p class="sub">An editorial model examining how consumer longevity platforms translate noisy human physiology into deterministic diagnostic alerts and predictive curves.</p>
+  <p class="sub">An editorial model examining how luxury longevity platforms translate noisy human physiology into deterministic diagnostic alerts and predictive curves.</p>
   <div class="tabs">
     <button id="t1" class="tab active">I. 160-Biomarker False-Alarm Model</button>
     <button id="t2" class="tab">II. Predictive Curve vs. Biological Noise</button>
@@ -59,7 +60,7 @@ canvas{width:100%;height:230px;background:#FAF8F5;border:1px solid #E2DDD5;displ
     </div>
     <div class="grid" id="grid"></div>
     <div class="row">
-      <div class="leg"><span><i style="background:#4E6E58"></i>Within Range</span><span><i style="background:#B84A39"></i>False Positive</span></div>
+      <div class="leg"><span><i style="background:#5C7A6B"></i>Within Range</span><span><i style="background:#C94A4A"></i>False Positive</span></div>
       <button id="reBtn" class="act">Re-Sample Panel</button>
     </div>
     <div class="note"><strong>The Multiple Comparisons Problem:</strong> Standard clinical ranges flag ~5% of healthy results as outliers. Testing 160 biomarkers simultaneously guarantees red flags driven by normal biological fluctuation.</div>
@@ -71,10 +72,10 @@ canvas{width:100%;height:230px;background:#FAF8F5;border:1px solid #E2DDD5;displ
     </div>
     <canvas id="cv" width="760" height="230"></canvas>
     <div class="row">
-      <div class="leg"><span><i style="background:#141414"></i>App "Predicted" Curve</span><span><i style="background:rgba(184,74,57,.35)"></i>Real Uncertainty Band</span></div>
+      <div class="leg"><span><i style="background:#C8A97E"></i>App "Predicted" Curve</span><span><i style="background:rgba(201,74,74,.38)"></i>Real Uncertainty Band</span></div>
       <button id="dayBtn" class="act">Simulate New Day</button>
     </div>
-    <div class="note"><strong>Hidden Uncertainty:</strong> Consumer dashboards display a single deterministic line (solid), omitting day-to-day glycemic variability and epigenetic clock noise (shaded band).</div>
+    <div class="note"><strong>Hidden Uncertainty:</strong> Consumer dashboards display a single deterministic curve (gold), omitting day-to-day glycemic variability and epigenetic clock noise (shaded crimson).</div>
   </div>
 </div>
 <script>
@@ -97,15 +98,15 @@ function draw(){
   const pts=50,pr=new Array(),up=new Array(),lo=new Array(),ac=new Array();
   for(let i=0;i<=pts;i++){const t=i/pts,base=165-85*Math.exp(-Math.pow((t-.32)/.18,2)),sp=v*(.4+1.1*Math.sin(t*Math.PI));pr.push(base);up.push(Math.max(20,base-sp));lo.push(Math.min(210,base+sp));ac.push(base+(Math.random()-.5)*sp*1.5);}
   if(b){
-    ctx.fillStyle='rgba(184,74,57,.18)';ctx.beginPath();
+    ctx.fillStyle='rgba(201,74,74,.22)';ctx.beginPath();
     for(let i=0;i<=pts;i++){const x=40+(i/pts)*690;i===0?ctx.moveTo(x,up[i]):ctx.lineTo(x,up[i]);}
     for(let i=pts;i>=0;i--)ctx.lineTo(40+(i/pts)*690,lo[i]);
     ctx.closePath();ctx.fill();
-    ctx.strokeStyle='#B84A39';ctx.lineWidth=1.75;ctx.beginPath();
+    ctx.strokeStyle='#C94A4A';ctx.lineWidth=1.75;ctx.beginPath();
     for(let i=0;i<=pts;i++){const x=40+(i/pts)*690;i===0?ctx.moveTo(x,ac[i]):ctx.lineTo(x,ac[i]);}
     ctx.stroke();
   }
-  ctx.strokeStyle='#141414';ctx.lineWidth=2.5;ctx.beginPath();
+  ctx.strokeStyle='#C8A97E';ctx.lineWidth=2.5;ctx.beginPath();
   for(let i=0;i<=pts;i++){const x=40+(i/pts)*690;i===0?ctx.moveTo(x,pr[i]):ctx.lineTo(x,pr[i]);}
   ctx.stroke();
 }
