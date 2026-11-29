@@ -3,185 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Signal vs. Noise: Consumer Longevity Simulator</title>
+<title>The Rhetoric of Precision — Longevity Simulator</title>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { margin: 0; padding: 20px; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; }
-  .container { max-width: 820px; width: 100%; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 24px; }
-  h2 { margin: 0 0 6px; font-size: 1.35rem; }
-  p.subtitle { margin: 0 0 18px; color: #94a3b8; font-size: 0.92rem; line-height: 1.45; }
-  .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-  .tab { background: #0f172a; color: #94a3b8; border: 1px solid #334155; padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem; }
-  .tab.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
-  .panel { display: none; }
-  .panel.active { display: block; }
-  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: #0f172a; padding: 16px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 18px; }
-  .control-group label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
-  .control-group span { color: #38bdf8; }
-  input[type=range] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
-  .stats-bar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-  .stat-box { flex: 1; min-width: 150px; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px 14px; }
-  .stat-label { font-size: 0.76rem; color: #94a3b8; text-transform: uppercase; }
-  .stat-value { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
-  .stat-value.warn { color: #f43f5e; }
-  .stat-value.ok { color: #10b981; }
-  .grid-viz { display: grid; grid-template-columns: repeat(auto-fill, minmax(18px, 1fr)); gap: 5px; background: #0f172a; padding: 14px; border-radius: 10px; border: 1px solid #334155; min-height: 110px; }
-  .dot { height: 18px; border-radius: 4px; background: #10b981; }
-  .dot.flagged { background: #f43f5e; }
-  .btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; flex-wrap: wrap; }
-  button.action { background: #334155; color: #f8fafc; border: none; padding: 8px 14px; border-radius: 7px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
-  .legend { display: flex; gap: 14px; font-size: 0.8rem; color: #94a3b8; align-items: center; }
-  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; }
-  canvas { width: 100%; height: 240px; background: #0f172a; border-radius: 10px; border: 1px solid #334155; display: block; }
-  .takeaway { margin-top: 14px; font-size: 0.86rem; color: #cbd5e1; line-height: 1.5; background: rgba(56, 189, 248, 0.08); border-left: 3px solid #38bdf8; padding: 10px 14px; }
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;background:#FAF8F5;color:#141414;font-family:'Inter',sans-serif;display:flex;justify-content:center}
+.container{max-width:820px;width:100%;background:#FFF;border:1px solid #141414;padding:34px}
+.eyebrow{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#6B665F;margin-bottom:8px}
+h2{margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;line-height:1.1}
+p.sub{margin:0 0 24px;color:#524E48;font-size:.9rem;line-height:1.6}
+.tabs{display:flex;border-top:1px solid #141414;border-bottom:1px solid #E2DDD5;margin-bottom:22px;gap:22px;flex-wrap:wrap}
+.tab{background:none;color:#78736A;border:none;border-bottom:2px solid transparent;padding:12px 2px;cursor:pointer;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tab.active{color:#141414;border-bottom:2px solid #141414}
+.panel{display:none}.panel.active{display:block}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#FAF8F5;padding:16px 18px;border:1px solid #E2DDD5;margin-bottom:18px}
+@media(max-width:600px){.controls{grid-template-columns:1fr}}
+label{display:flex;justify-content:space-between;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#524E48;margin-bottom:8px}
+label span{color:#141414}
+input[type=range]{width:100%;accent-color:#141414;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #141414;border-bottom:1px solid #141414;margin-bottom:18px}
+.stat{padding:12px 14px;border-right:1px solid #E2DDD5}.stat:last-child{border:none}
+.slabel{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#78736A}
+.sval{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;margin-top:4px}
+.sval.warn{color:#A63A2B}.sval.ok{color:#3D5A45}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:6px;background:#FAF8F5;padding:16px;border:1px solid #E2DDD5;min-height:110px}
+.dot{height:18px;background:#4E6E58}.dot.flagged{background:#B84A39}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px;flex-wrap:wrap}
+button.act{background:#141414;color:#FFF;border:1px solid #141414;padding:9px 16px;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+button.act:hover{background:#FFF;color:#141414}
+.leg{display:flex;gap:16px;font-size:.75rem;color:#524E48;align-items:center}
+.leg i{display:inline-block;width:11px;height:11px;margin-right:6px}
+canvas{width:100%;height:230px;background:#FAF8F5;border:1px solid #E2DDD5;display:block}
+.note{margin-top:18px;font-size:.86rem;color:#3F3B36;line-height:1.6;border-top:1px solid #E2DDD5;padding-top:12px}
+.note strong{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:#141414}
 </style>
 </head>
 <body>
 <div class="container">
-  <h2>Signal vs. Noise: Consumer Longevity Tracker</h2>
-  <p class="subtitle">Explore how consumer health platforms convert noisy, fluctuating biological signals into confident-looking alerts and predictive curves.</p>
+  <div class="eyebrow">Interactive Quantitative Audit &bull; Signal vs. Noise</div>
+  <h2>The Rhetoric of Precision</h2>
+  <p class="sub">An editorial model examining how consumer longevity platforms translate noisy human physiology into deterministic diagnostic alerts and predictive curves.</p>
   <div class="tabs">
-    <button id="tabBtn1" class="tab active">1. 160-Biomarker False-Alarm Simulator</button>
-    <button id="tabBtn2" class="tab">2. AI Prediction vs. Biological Noise</button>
+    <button id="t1" class="tab active">I. 160-Biomarker False-Alarm Model</button>
+    <button id="t2" class="tab">II. Predictive Curve vs. Biological Noise</button>
   </div>
-  <div id="biomarkers" class="panel active">
+  <div id="p1" class="panel active">
     <div class="controls">
-      <div class="control-group">
-        <label>Biomarkers Tested <span id="testCountVal">160 tests</span></label>
-        <input type="range" id="testCount" min="5" max="160" value="160">
-      </div>
-      <div class="control-group">
-        <label>Daily Biological &amp; Lab Noise <span id="noiseVal">5%</span></label>
-        <input type="range" id="noiseRate" min="2" max="15" value="5">
-      </div>
+      <div><label>Biomarkers Tested <span id="cVal">160 tests</span></label><input type="range" id="cnt" min="5" max="160" value="160"></div>
+      <div><label>Daily Biological Noise <span id="nVal">5%</span></label><input type="range" id="nse" min="2" max="15" value="5"></div>
     </div>
-    <div class="stats-bar">
-      <div class="stat-box"><div class="stat-label">Simulated Health Status</div><div class="stat-value ok">100% Healthy</div></div>
-      <div class="stat-box"><div class="stat-label">"Out of Range" Flags</div><div class="stat-value warn" id="flaggedCount">8 flags</div></div>
-      <div class="stat-box"><div class="stat-label">Chance of &ge;1 False Alarm</div><div class="stat-value" id="probAny">99.9%</div></div>
+    <div class="stats">
+      <div class="stat"><div class="slabel">True State</div><div class="sval ok">100% Healthy</div></div>
+      <div class="stat"><div class="slabel">"Out of Range"</div><div class="sval warn" id="fCnt">8 flags</div></div>
+      <div class="stat"><div class="slabel">Chance &ge;1 Flag</div><div class="sval" id="pAny">99.9%</div></div>
     </div>
-    <div class="grid-viz" id="dotGrid"></div>
-    <div class="btn-row">
-      <div class="legend"><span><i style="background:#10b981"></i>"In Range"</span><span><i style="background:#f43f5e"></i>"Out of Range"</span></div>
-      <button id="resampleBtn" class="action">Re-Sample Blood Draw</button>
+    <div class="grid" id="grid"></div>
+    <div class="row">
+      <div class="leg"><span><i style="background:#4E6E58"></i>Within Range</span><span><i style="background:#B84A39"></i>False Positive</span></div>
+      <button id="reBtn" class="act">Re-Sample Panel</button>
     </div>
-    <div class="takeaway"><strong>The Multiple Comparisons Problem:</strong> Standard clinical reference ranges classify ~5% of healthy results as "abnormal." Running 160 biomarkers simultaneously on a healthy person almost guarantees multiple red flags driven by normal biological fluctuation.</div>
+    <div class="note"><strong>The Multiple Comparisons Problem:</strong> Standard clinical ranges flag ~5% of healthy results as outliers. Testing 160 biomarkers simultaneously guarantees red flags driven by normal biological fluctuation.</div>
   </div>
-  <div id="glucose" class="panel">
+  <div id="p2" class="panel">
     <div class="controls">
-      <div class="control-group">
-        <label>Intra-Individual Variability <span id="varVal">High</span></label>
-        <input type="range" id="varSlider" min="5" max="45" value="30">
-      </div>
-      <div class="control-group">
-        <label>Dashboard Display Mode <span id="modeVal">Honest Error Band</span></label>
-        <input type="range" id="showError" min="0" max="1" value="1" step="1">
-      </div>
+      <div><label>Intra-Individual Variability <span id="vVal">High</span></label><input type="range" id="varS" min="5" max="45" value="30"></div>
+      <div><label>Display Mode <span id="mVal">Honest Error Band</span></label><input type="range" id="errS" min="0" max="1" value="1" step="1"></div>
     </div>
-    <canvas id="simCanvas" width="760" height="240"></canvas>
-    <div class="btn-row">
-      <div class="legend"><span><i style="background:#38bdf8"></i>App's "Predicted" Curve</span><span><i style="background:rgba(244,63,94,0.45)"></i>Real Uncertainty Band</span></div>
-      <button id="newDayBtn" class="action">Simulate New Day</button>
+    <canvas id="cv" width="760" height="230"></canvas>
+    <div class="row">
+      <div class="leg"><span><i style="background:#141414"></i>App "Predicted" Curve</span><span><i style="background:rgba(184,74,57,.35)"></i>Real Uncertainty Band</span></div>
+      <button id="dayBtn" class="act">Simulate New Day</button>
     </div>
-    <div class="takeaway"><strong>Hidden Uncertainty:</strong> Consumer apps display a single deterministic line (blue), hiding day-to-day glycemic variability and epigenetic clock noise (shaded red).</div>
+    <div class="note"><strong>Hidden Uncertainty:</strong> Consumer dashboards display a single deterministic line (solid), omitting day-to-day glycemic variability and epigenetic clock noise (shaded band).</div>
   </div>
 </div>
 <script>
-const tabBtn1 = document.getElementById('tabBtn1');
-const tabBtn2 = document.getElementById('tabBtn2');
-const panel1 = document.getElementById('biomarkers');
-const panel2 = document.getElementById('glucose');
-
-tabBtn1.onclick = function() {
-  panel1.className = 'panel active';
-  panel2.className = 'panel';
-  tabBtn1.className = 'tab active';
-  tabBtn2.className = 'tab';
-};
-
-tabBtn2.onclick = function() {
-  panel2.className = 'panel active';
-  panel1.className = 'panel';
-  tabBtn2.className = 'tab active';
-  tabBtn1.className = 'tab';
-  drawCurve();
-};
-
-function runBiomarkerSim() {
-  const n = parseInt(document.getElementById('testCount').value, 10);
-  const p = parseInt(document.getElementById('noiseRate').value, 10) / 100;
-  document.getElementById('testCountVal').textContent = n + ' tests';
-  document.getElementById('noiseVal').textContent = Math.round(p * 100) + '%';
-  const grid = document.getElementById('dotGrid');
-  grid.innerHTML = '';
-  let flagged = 0;
-  for (let i = 0; i < n; i++) {
-    const dot = document.createElement('div');
-    dot.className = Math.random() < p ? 'dot flagged' : 'dot';
-    if (dot.className === 'dot flagged') flagged++;
-    grid.appendChild(dot);
-  }
-  document.getElementById('flaggedCount').textContent = flagged + (flagged === 1 ? ' flag' : ' flags');
-  const prob = (1 - Math.pow(1 - p, n)) * 100;
-  document.getElementById('probAny').textContent = prob > 99.9 ? '>99.9%' : prob.toFixed(1) + '%';
+const t1=document.getElementById('t1'),t2=document.getElementById('t2'),p1=document.getElementById('p1'),p2=document.getElementById('p2');
+t1.onclick=()=>{p1.className='panel active';p2.className='panel';t1.className='tab active';t2.className='tab';};
+t2.onclick=()=>{p2.className='panel active';p1.className='panel';t2.className='tab active';t1.className='tab';draw();};
+function sim(){
+  const n=+document.getElementById('cnt').value,p=+document.getElementById('nse').value/100;
+  document.getElementById('cVal').textContent=n+' tests';document.getElementById('nVal').textContent=Math.round(p*100)+'%';
+  const g=document.getElementById('grid');g.innerHTML='';let f=0;
+  for(let i=0;i<n;i++){const d=document.createElement('div');d.className=Math.random()<p?'dot flagged':'dot';if(d.className==='dot flagged')f++;g.appendChild(d);}
+  document.getElementById('fCnt').textContent=f+(f===1?' flag':' flags');
+  const pr=(1-Math.pow(1-p,n))*100;document.getElementById('pAny').textContent=pr>99.9?'>99.9%':pr.toFixed(1)+'%';
 }
-
-function drawCurve() {
-  const canvas = document.getElementById('simCanvas');
-  const ctx = canvas.getContext('2d');
-  const variance = parseInt(document.getElementById('varSlider').value, 10);
-  const showBand = parseInt(document.getElementById('showError').value, 10) === 1;
-  document.getElementById('varVal').textContent = variance < 15 ? 'Low' : variance < 30 ? 'Moderate' : 'High';
-  document.getElementById('modeVal').textContent = showBand ? 'Honest Error Band' : 'Consumer App View';
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const pts = 50, pred = new Array(), upper = new Array(), lower = new Array(), actual = new Array();
-  for (let i = 0; i <= pts; i++) {
-    const t = i / pts;
-    const base = 170 - 90 * Math.exp(-Math.pow((t - 0.32) / 0.18, 2));
-    const spread = variance * (0.4 + 1.1 * Math.sin(t * Math.PI));
-    pred.push(base);
-    upper.push(Math.max(20, base - spread));
-    lower.push(Math.min(215, base + spread));
-    actual.push(base + (Math.random() - 0.5) * spread * 1.5);
-  }
-  if (showBand) {
-    ctx.fillStyle = 'rgba(244, 63, 94, 0.25)';
-    ctx.beginPath();
-    for (let i = 0; i <= pts; i++) {
-      const x = 40 + (i / pts) * 690;
-      i === 0 ? ctx.moveTo(x, upper[i]) : ctx.lineTo(x, upper[i]);
-    }
-    for (let i = pts; i >= 0; i--) {
-      ctx.lineTo(40 + (i / pts) * 690, lower[i]);
-    }
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#f43f5e';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let i = 0; i <= pts; i++) {
-      const x = 40 + (i / pts) * 690;
-      i === 0 ? ctx.moveTo(x, actual[i]) : ctx.lineTo(x, actual[i]);
-    }
+function draw(){
+  const c=document.getElementById('cv'),ctx=c.getContext('2d'),v=+document.getElementById('varS').value,b=+document.getElementById('errS').value===1;
+  document.getElementById('vVal').textContent=v<15?'Low':v<30?'Moderate':'High';
+  document.getElementById('mVal').textContent=b?'Honest Error Band':'Consumer App View';
+  ctx.clearRect(0,0,c.width,c.height);
+  const pts=50,pr=new Array(),up=new Array(),lo=new Array(),ac=new Array();
+  for(let i=0;i<=pts;i++){const t=i/pts,base=165-85*Math.exp(-Math.pow((t-.32)/.18,2)),sp=v*(.4+1.1*Math.sin(t*Math.PI));pr.push(base);up.push(Math.max(20,base-sp));lo.push(Math.min(210,base+sp));ac.push(base+(Math.random()-.5)*sp*1.5);}
+  if(b){
+    ctx.fillStyle='rgba(184,74,57,.18)';ctx.beginPath();
+    for(let i=0;i<=pts;i++){const x=40+(i/pts)*690;i===0?ctx.moveTo(x,up[i]):ctx.lineTo(x,up[i]);}
+    for(let i=pts;i>=0;i--)ctx.lineTo(40+(i/pts)*690,lo[i]);
+    ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#B84A39';ctx.lineWidth=1.75;ctx.beginPath();
+    for(let i=0;i<=pts;i++){const x=40+(i/pts)*690;i===0?ctx.moveTo(x,ac[i]):ctx.lineTo(x,ac[i]);}
     ctx.stroke();
   }
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  for (let i = 0; i <= pts; i++) {
-    const x = 40 + (i / pts) * 690;
-    i === 0 ? ctx.moveTo(x, pred[i]) : ctx.lineTo(x, pred[i]);
-  }
+  ctx.strokeStyle='#141414';ctx.lineWidth=2.5;ctx.beginPath();
+  for(let i=0;i<=pts;i++){const x=40+(i/pts)*690;i===0?ctx.moveTo(x,pr[i]):ctx.lineTo(x,pr[i]);}
   ctx.stroke();
 }
-
-document.getElementById('testCount').oninput = runBiomarkerSim;
-document.getElementById('noiseRate').oninput = runBiomarkerSim;
-document.getElementById('varSlider').oninput = drawCurve;
-document.getElementById('showError').oninput = drawCurve;
-document.getElementById('resampleBtn').onclick = runBiomarkerSim;
-document.getElementById('newDayBtn').onclick = drawCurve;
-runBiomarkerSim();
+document.getElementById('cnt').oninput=sim;document.getElementById('nse').oninput=sim;
+document.getElementById('varS').oninput=draw;document.getElementById('errS').oninput=draw;
+document.getElementById('reBtn').onclick=sim;document.getElementById('dayBtn').onclick=draw;sim();
 </script>
 </body>
 </html>
