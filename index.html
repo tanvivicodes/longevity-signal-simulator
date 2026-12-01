@@ -7,70 +7,73 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#F7F7F5;color:#111111;font-family:'Inter',-apple-system,sans-serif;line-height:1.6}
-nav{position:sticky;top:0;z-index:100;background:#111111;color:#FFFFFF;padding:14px 5vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #262626;flex-wrap:wrap;gap:12px}
-.brand{font-weight:700;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:#FFFFFF}
-.brand span{color:#38BDF8}
+html,body{margin:0;padding:0;background:#FDFBFA;color:#231D20;font-family:'Plus Jakarta Sans',-apple-system,sans-serif;line-height:1.65}
+nav{position:sticky;top:0;z-index:100;background:#FDFBFA;color:#231D20;padding:16px 5vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EADCE0;flex-wrap:wrap;gap:12px}
+.brand{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;color:#231D20}
+.brand span{color:#B85D78;font-style:italic}
 .nav-links{display:flex;gap:22px;flex-wrap:wrap}
-.nav-btn{background:none;border:none;color:#A3A3A3;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:4px 0;border-bottom:2px solid transparent}
-.nav-btn:hover,.nav-btn.active{color:#FFFFFF;border-bottom:2px solid #FFFFFF}
-.page{display:none;min-height:calc(100vh - 56px)}.page.active{display:block}
-.hero{background:#111111;color:#FFFFFF;padding:72px 5vw 64px}
-.hero-inner{max-width:1160px;margin:0 auto}
-.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#38BDF8;margin-bottom:14px}
-h1{margin:0 0 18px;font-size:clamp(2.3rem,4.8vw,3.9rem);font-weight:700;line-height:1.06;letter-spacing:-.03em;max-width:850px}
-.hero p{color:#B5B5B5;font-size:1.05rem;max-width:680px;margin:0 0 28px;font-weight:300}
-.btn-primary{background:#FFFFFF;color:#111111;border:none;padding:13px 24px;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;cursor:pointer;margin-right:12px}
-.btn-outline{background:transparent;color:#FFFFFF;border:1px solid #404040;padding:13px 24px;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;cursor:pointer}
-.section{max-width:1160px;margin:0 auto;padding:52px 5vw}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;border-bottom:1px solid #E2E2DF;padding-bottom:12px}
-.sec-head h2{margin:0;font-size:1.35rem;font-weight:700;letter-spacing:-.02em}
+.nav-btn{background:none;border:none;color:#7A6A70;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:4px 0;border-bottom:2px solid transparent;transition:.2s}
+.nav-btn:hover,.nav-btn.active{color:#B85D78;border-bottom:2px solid #B85D78}
+.page{display:none;min-height:calc(100vh - 60px)}.page.active{display:block}
+.hero{background:linear-gradient(135deg,#F9EEF1 0%,#FDFBFA 65%,#F4E4E9 100%);padding:76px 5vw 68px;border-bottom:1px solid #EADCE0}
+.hero-inner{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#B85D78;margin-bottom:14px}
+h1{margin:0 0 18px;font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,5vw,4.2rem);font-weight:600;line-height:1.05;letter-spacing:-.02em;max-width:820px;color:#231D20}
+.hero p{color:#5A4D52;font-size:1.03rem;max-width:670px;margin:0 0 30px;font-weight:400}
+.btn-primary{background:#231D20;color:#FDFBFA;border:1px solid #231D20;padding:13px 26px;font-size:.76rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:30px;cursor:pointer;margin-right:12px;transition:.2s}
+.btn-primary:hover{background:#B85D78;border-color:#B85D78}
+.btn-outline{background:transparent;color:#231D20;border:1px solid #C9B2B9;padding:13px 26px;font-size:.76rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:30px;cursor:pointer;transition:.2s}
+.btn-outline:hover{border-color:#B85D78;color:#B85D78}
+.section{max-width:1120px;margin:0 auto;padding:54px 5vw}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;border-bottom:1px solid #EADCE0;padding-bottom:12px}
+.sec-head h2{margin:0;font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:600}
 .carousel{display:flex;gap:20px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory}
-.card{min-width:300px;max-width:320px;background:#FFFFFF;border:1px solid #E5E5E2;border-radius:10px;padding:22px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between}
-.tag{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0284C7;margin-bottom:8px}
-.card h3{margin:0 0 10px;font-size:1.12rem;line-height:1.3}
-.card p{font-size:.88rem;color:#525252;margin:0 0 18px}
-.card-link{background:none;border:none;padding:0;color:#111111;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-align:left}
-.essay-wrap{max-width:760px;margin:0 auto;padding:56px 5vw;background:#FFFFFF;border-left:1px solid #EAEAE6;border-right:1px solid #EAEAE6}
-.essay-wrap h2{font-family:'Newsreader',serif;font-size:2.05rem;line-height:1.18;margin:0 0 20px}
-.essay-wrap h3{font-size:1.15rem;margin:34px 0 12px;border-top:1px solid #ECECE8;padding-top:20px}
-.essay-wrap p{font-size:.98rem;line-height:1.78;color:#262626;margin:0 0 18px}
-.ref-item{font-size:.9rem;line-height:1.65;color:#333;padding-left:28px;text-indent:-28px;margin-bottom:12px;word-break:break-word}
-.pod-box{background:#111111;color:#FFFFFF;border-radius:12px;padding:32px;margin-bottom:32px}
-.player-placeholder{background:#1C1C1C;border:1px solid #333;border-radius:8px;padding:28px;margin:20px 0;text-align:center}
-.ts-row{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid #E5E5E2;font-size:.92rem}
-.ts-time{font-weight:700;color:#0284C7;min-width:58px}
-.sim-card{background:#111111;color:#F5F5F5;border-radius:12px;padding:32px}
-.sim-tabs{display:flex;gap:20px;border-bottom:1px solid #262626;margin-bottom:24px;flex-wrap:wrap}
-.sim-tab{background:none;border:none;color:#888;padding:10px 0;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent}
-.sim-tab.active{color:#FFFFFF;border-bottom:2px solid #38BDF8}
+.card{min-width:295px;max-width:320px;background:#FFFFFF;border:1px solid #EADCE0;border-radius:16px;padding:24px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 20px rgba(184,93,120,.05)}
+.tag{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B85D78;margin-bottom:8px}
+.card h3{margin:0 0 10px;font-family:'Cormorant Garamond',serif;font-size:1.35rem;line-height:1.22}
+.card p{font-size:.88rem;color:#5A4D52;margin:0 0 18px}
+.card-link{background:none;border:none;padding:0;color:#B85D78;font-weight:700;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-align:left}
+.essay-wrap{max-width:760px;margin:0 auto;padding:56px 5vw;background:#FFFFFF;border-left:1px solid #EFE4E8;border-right:1px solid #EFE4E8}
+.essay-wrap h2{font-family:'Cormorant Garamond',serif;font-size:2.25rem;line-height:1.15;margin:0 0 20px;color:#231D20}
+.essay-wrap h3{font-family:'Cormorant Garamond',serif;font-size:1.45rem;margin:34px 0 12px;border-top:1px solid #EFE4E8;padding-top:20px;color:#231D20}
+.essay-wrap p{font-size:.98rem;line-height:1.8;color:#382F33;margin:0 0 18px}
+.ref-item{font-size:.9rem;line-height:1.65;color:#4A3F44;padding-left:28px;text-indent:-28px;margin-bottom:12px;word-break:break-word}
+.pod-box{background:linear-gradient(135deg,#231D20 0%,#36292E 100%);color:#FDFBFA;border-radius:18px;padding:34px;margin-bottom:32px}
+.player-placeholder{background:rgba(255,255,255,.06);border:1px dashed #B85D78;border-radius:12px;padding:28px;margin:22px 0 0;text-align:center}
+.ts-row{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid #EADCE0;font-size:.93rem}
+.ts-time{font-weight:700;color:#B85D78;min-width:58px}
+.sim-card{background:#FFFFFF;border:1px solid #EADCE0;border-radius:18px;padding:34px;box-shadow:0 10px 30px rgba(184,93,120,.07)}
+.sim-tabs{display:flex;gap:22px;border-bottom:1px solid #EADCE0;margin-bottom:24px;flex-wrap:wrap}
+.sim-tab{background:none;border:none;color:#8A797F;padding:10px 0;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent}
+.sim-tab.active{color:#B85D78;border-bottom:2px solid #B85D78}
 .sim-panel{display:none}.sim-panel.active{display:block}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:#1A1A1A;padding:18px;border-radius:8px;margin-bottom:20px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:#FAF3F5;padding:18px;border-radius:12px;border:1px solid #EADCE0;margin-bottom:20px}
 @media(max-width:650px){.controls{grid-template-columns:1fr}}
-label{display:flex;justify-content:space-between;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#A3A3A3;margin-bottom:8px}
-label span{color:#38BDF8}
-input[type=range]{width:100%;accent-color:#38BDF8}
+label{display:flex;justify-content:space-between;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6E5E64;margin-bottom:8px}
+label span{color:#B85D78;font-weight:700}
+input[type=range]{width:100%;accent-color:#B85D78;cursor:pointer}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
-.stat{background:#1A1A1A;padding:14px;border-radius:8px}
-.slabel{font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;color:#888}
-.sval{font-size:1.5rem;font-weight:700;margin-top:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:6px;background:#1A1A1A;padding:16px;border-radius:8px;min-height:110px}
-.dot{height:18px;border-radius:3px;background:#10B981}.dot.flagged{background:#F43F5E}
-canvas{width:100%;height:250px;background:#1A1A1A;border-radius:8px;display:block}
-.sim-btn{background:#FFFFFF;color:#111111;border:none;padding:10px 18px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:6px;cursor:pointer;margin-top:14px}
+.stat{background:#FAF3F5;padding:14px 16px;border-radius:12px;border:1px solid #EADCE0}
+.slabel{font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;color:#7A6A70}
+.sval{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:700;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:6px;background:#FAF3F5;padding:16px;border-radius:12px;border:1px solid #EADCE0;min-height:110px}
+.dot{height:18px;border-radius:5px;background:#6D9773}.dot.flagged{background:#C84B6B}
+canvas{width:100%;height:250px;background:#FAF3F5;border-radius:12px;border:1px solid #EADCE0;display:block}
+.sim-btn{background:#231D20;color:#FDFBFA;border:none;padding:11px 22px;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius:30px;cursor:pointer;margin-top:16px}
+.sim-btn:hover{background:#B85D78}
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="brand" onclick="go('home')">SIGNAL <span>&amp;</span> NOISE</div>
+  <div class="brand" id="brandBtn">SIGNAL <span>&amp;</span> NOISE</div>
   <div class="nav-links">
-    <button class="nav-btn active" id="nav-home" onclick="go('home')">Home</button>
-    <button class="nav-btn" id="nav-design" onclick="go('design')">Design Statement</button>
-    <button class="nav-btn" id="nav-podcast" onclick="go('podcast')">Podcast</button>
-    <button class="nav-btn" id="nav-sim" onclick="go('sim')">Simulator</button>
-    <button class="nav-btn" id="nav-lit" onclick="go('lit')">Literature Review</button>
-    <button class="nav-btn" id="nav-ref" onclick="go('ref')">Reflection &amp; Citations</button>
+    <button class="nav-btn active" data-page="home">Home</button>
+    <button class="nav-btn" data-page="design">Design Statement</button>
+    <button class="nav-btn" data-page="podcast">Podcast</button>
+    <button class="nav-btn" data-page="sim">Simulator</button>
+    <button class="nav-btn" data-page="lit">Literature Review</button>
+    <button class="nav-btn" data-page="ref">Reflection &amp; Citations</button>
   </div>
 </nav>
 
@@ -80,14 +83,14 @@ canvas{width:100%;height:250px;background:#1A1A1A;border-radius:8px;display:bloc
       <div class="eyebrow">ENGL 62 Final Synthesis Project &bull; Science, Data &amp; Wellness Rhetoric</div>
       <h1>Decoding the Longevity Economy</h1>
       <p>Originally coined by economists to describe the financial power and healthcare needs of adults over fifty, the "longevity economy" has been reimagined by Silicon Valley. Today, consumer platforms sell extensive blood panels, biological age clocks, and predictive AI apps that promise to slow cellular aging—often hiding statistical noise behind sleek dashboards.</p>
-      <button class="btn-primary" onclick="go('podcast')">Listen to Episode 01 &rarr;</button>
-      <button class="btn-outline" onclick="go('design')">Read Design Statement</button>
+      <button class="btn-primary" data-jump="podcast">Listen to Episode 01 &rarr;</button>
+      <button class="btn-outline" data-jump="design">Read Design Statement</button>
     </div>
   </div>
   <div class="section">
     <div class="sec-head">
       <h2>Featured Episodes &amp; Companion Modules</h2>
-      <span style="font-size:.8rem;color:#666">Scroll horizontally &rarr;</span>
+      <span style="font-size:.8rem;color:#7A6A70">Scroll horizontally &rarr;</span>
     </div>
     <div class="carousel">
       <div class="card">
@@ -96,7 +99,7 @@ canvas{width:100%;height:250px;background:#1A1A1A;border-radius:8px;display:bloc
           <h3>Selling Certainty: Function Health, Don't Die &amp; January AI</h3>
           <p>A deep-dive audio critique unpacking how three major consumer longevity platforms turn noisy biological data into persuasive dashboards.</p>
         </div>
-        <button class="card-link" onclick="go('podcast')">Listen &amp; View Timestamps &rarr;</button>
+        <button class="card-link" data-jump="podcast">Listen &amp; View Timestamps &rarr;</button>
       </div>
       <div class="card">
         <div>
@@ -104,7 +107,7 @@ canvas{width:100%;height:250px;background:#1A1A1A;border-radius:8px;display:bloc
           <h3>Signal vs. Noise: Biomarker &amp; Prediction Tracker</h3>
           <p>Test how running 160 biomarkers guarantees statistical false alarms—and compare smooth app glucose curves against real biological variability.</p>
         </div>
-        <button class="card-link" onclick="go('sim')">Launch Simulator &rarr;</button>
+        <button class="card-link" data-jump="sim">Launch Simulator &rarr;</button>
       </div>
       <div class="card">
         <div>
@@ -112,7 +115,7 @@ canvas{width:100%;height:250px;background:#1A1A1A;border-radius:8px;display:bloc
           <h3>22-Source Interdisciplinary Literature Review</h3>
           <p>Bridging macroeconomics, wellness sociology, and computational systems biology to evaluate the science behind biological age clocks.</p>
         </div>
-        <button class="card-link" onclick="go('lit')">Read Literature Review &rarr;</button>
+        <button class="card-link" data-jump="lit">Read Literature Review &rarr;</button>
       </div>
       <div class="card">
         <div>
@@ -120,13 +123,18 @@ canvas{width:100%;height:250px;background:#1A1A1A;border-radius:8px;display:bloc
           <h3>The Wearable Sleep &amp; Recovery Score Trap</h3>
           <p>Examining how consumer rings and wristbands convert nightly sleep architecture into daily readiness grades.</p>
         </div>
-        <span style="font-size:.75rem;color:#888;font-weight:600">IN PRODUCTION</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div id="page-design" class="page">
+<div id="page-lit" class="page">
   <div class="essay-wrap">
-    <div class="eyebrow" style="color:#0284C7">Part B &bull; Intentionality &amp; Design Statement</div>
-    <h2>Project Vision &amp; Rhetorical Framework</h2>
+    <div class="eyebrow">Companion Research Essay &bull; APA 7th Edition</div>
+    <h2>From Demographic Shift to Algorithmic Optimization: A Literature Review of the Longevity Economy</h2>
+    <p><strong>Abstract:</strong> Over the past two decades, the concept of the "longevity economy" has taken on two distinct meanings across academic and commercial contexts. Economists and public policy researchers originally introduced the term to evaluate how rising life expectancies reshape labor markets, healthcare budgets, and consumer spending among adults aged fifty and older. More recently, however, consumer biotechnology companies, wearable device manufacturers, and predictive health platforms have adopted similar language to frame aging as an individualized engineering problem that can be tracked, slowed, or reversed through continuous biometric monitoring. This literature review synthesizes twenty-two scholarly studies, books, and economic reports across macroeconomics, medical sociology, and computational systems biology. By examining these fields together, this review demonstrates how consumer longevity platforms draw on the authority of machine learning and systems medicine to present biological aging as predictable and controllable, even though empirical research in physics, neuroscience, and clinical biostatistics shows that human aging is governed by interconnected nonlinear networks, stochastic noise, and high day-to-day individual variability.</p>
+    <p>Global life expectancy has risen steadily over the past century, prompting researchers across economics, biology, computer science, and media studies to examine the social and financial consequences of longer human lifespans, as documented by Bloom et al. (2011) and Scott (2021). Yet scholars and industry leaders use the language of longevity in fundamentally different ways. In macroeconomics and public policy, the <em>longevity economy</em> refers to the aggregate financial activity, workforce participation, and consumer purchasing power generated by aging populations (Coughlin, 2017). Within contemporary wellness culture and direct-to-consumer health technology, however, longevity centers on <em>healthspan optimization</em>—the use of wearable sensors, extensive blood biomarker panels, epigenetic methylation clocks, and predictive artificial intelligence to detect and slow cellular aging before chronic illness develops, a trend analyzed by Vogt et al. (2016) and Topol (2019).</p>
+    <p>Existing literature reviews generally remain confined within separate disciplinary boundaries. Economic reviews analyze pension sustainability, labor supply, and national healthcare expenditure (Bloom et al., 2011). In contrast, biomedical reviews catalog cellular mechanisms of aging (L&oacute;pez-Ot&iacute;n et al., 2013) or evaluate the statistical accuracy of specific biomarkers (Horvath, 2013). Far less scholarly attention has been directed toward how consumer health platforms connect these two worlds. Specifically, few reviews examine how commercial wellness discourse borrows the mathematical prestige of systems biology and machine learning to transform aging into an ongoing project of self-surveillance and personal investment.</p>
+    <p>The purpose of this literature review is to examine the interdisciplinary research base surrounding the longevity economy across macroeconomics, wellness sociology, and computational systems biology. First, I trace how economists and gerontologists originally defined the longevity economy as a demographic and market shift before commercial biotechnology reframed aging as an individual optimization target. Next, I examine sociological and rhetorical scholarship on healthism, biocapital, and self-quantification to explain how consumer technologies turn personal health tracking into a moral and financial duty. Finally, I review research in complex systems biology, computational physics, and clinical machine learning to evaluate the scientific limits of predicting an individual's aging trajectory from static blood markers, epigenetic clocks, and wearable data. Throughout the review, I highlight the tension between commercial promises of algorithmic certainty and the stochastic, nonlinear nature of real biological systems.</p>
+    <h3>Macroeconomic Foundations of the Longevity Economy</h3>
+    <p>Early economic scholarship on population aging largely treated rising life expectancy as a fiscal burden for industrialized nations. Standard macroeconomic models focused on the <em>old-age dependency ratio</em>—the proportion of retired adults aged sixty-five and older relative to the working-age population—warning that shrinking workforces and rising medical entitlement costs would depress gross domestic product (GDP) growth (Bloom et al., 2011). Within this traditional demographic framework, older adults were viewed primarily as passive recipients of pensions and medical care rather than active contributors to economic growth.</p>
+    <p>Over the past decade, economists and aging researchers have challenged this deficit model by reframing demographic aging as an engine of structural economic transformation. In <em>The Longevity Economy: Unlocking the World's Fastest-Growing, Most Misunderstood Market</em>, Coughlin (2017) argues that traditional business and policy frameworks rely on outdated stereotypes that treat adults over fifty as frail or disconnected from modern technology. Coughlin (2017) demonstrates that older cohorts represent a multi-trillion-dollar consumer market whose unmet needs in housing, mobility, financial services, and preventative healthcare constitute one of the largest growth sectors in modern economies.</p>
+    <p>Extending this economic reframing, Scott (2021) distinguishes between an <em>aging society</em>, characterized simply by an increasing median chronological age, and a <em>longevity society</em>, in which longer expected lifespans alter how individuals plan their education, career length, and preventative health habits across the life course. In a widely cited economic analysis, Scott et al. (2021) apply <em>value-of-statistical-life (VSL)</em> modeling—an economic method that estimates the monetary value societies place on reducing mortality risk—to quantify the financial return of slowing biological aging itself. Their model estimates that slowing the rate of biological aging enough to extend global healthy life expectancy by a single year generates approximately $38 trillion in economic value, while a ten-year extension yields $367 trillion (Scott et al., 2021). Although Scott et al. (2021) emphasize that realizing these economic gains requires broad public health policies that benefit entire populations, assigning a multi-trillion-dollar valuation to slowing aging supplied a powerful rhetorical justification for venture capital and direct-to-consumer biotechnology. Commercial discourse quickly shifted away from Coughlin's (2017) focus on designing accessible products for older adults toward selling molecular and algorithmic tracking tools to younger, affluent consumers seeking to preempt aging altogether.</p>
+    <h3>Wellness Culture, Biocapital, and Self-Quantification</h3>
+    <p>To understand why consumers adopt continuous biometric tracking as a response to aging, it is necessary to examine the cultural ideology of modern wellness. In 1980, medical sociologist Robert Crawford coined the term <em>healthism</em> to describe a belief system that elevates personal health to the highest measure of moral well-being while locating both the cause and solution of illness entirely within individual lifestyle choices (Crawford, 1980). Crawford (1980) observed that healthism obscures social, environmental, and economic determinants of health, turning daily self-care into a moral obligation and framing physical decline as a sign of personal negligence.</p>
+    <p>Advances in molecular biology and digital computation have merged Crawford's (1980) healthism with what sociologist Nikolas Rose terms <em>molecular biopolitics</em> and <em>biocapital</em> (Rose, 2001). Rose (2007) argues that contemporary biomedicine no longer waits for acute disease to appear. Instead, it intervenes at the level of genetic susceptibilities, cellular pathways, and probabilistic risk scores to govern life before symptoms emerge. Under this framework, individuals become somatic subjects who treat their bodies like financial portfolios—assets requiring constant auditing, optimization, and capital investment to reduce future biological risk (Rose, 2007). Cederstr&ouml;m and Spicer (2015) extend this critique in <em>The Wellness Syndrome</em>, showing how modern wellness culture links moral virtue directly to bodily optimization, producing chronic anxiety and guilt whenever individuals fail to maximize their physical or cognitive metrics.</p>
