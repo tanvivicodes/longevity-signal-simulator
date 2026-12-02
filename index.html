@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Signal &amp; Noise — Decoding the Longevity Economy</title>
+<title>Signal &amp; Span — Decoding the Longevity Economy</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:#FDFBFA;color:#231D20;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.65}
 nav{position:sticky;top:0;z-index:100;background:#FDFBFA;padding:16px 5vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EADCE0;flex-wrap:wrap;gap:12px}
-.brand{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.brand{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.35rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .brand span{color:#B85D78;font-style:italic}
 .nav-links{display:flex;gap:20px;flex-wrap:wrap}
 .nav-btn{background:none;border:none;color:#7A6A70;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:4px 0;border-bottom:2px solid transparent}
@@ -25,8 +25,11 @@ h1{margin:0 0 16px;font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem
 .btn-o{background:transparent;color:#231D20;border:1px solid #C9B2B9;padding:12px 24px;font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:30px;cursor:pointer}
 .btn-o:hover{border-color:#B85D78;color:#B85D78}
 .sec{max-width:1100px;margin:0 auto;padding:48px 5vw}
-.carousel{display:flex;gap:18px;overflow-x:auto;padding-bottom:14px}
-.card{min-width:285px;max-width:310px;background:#FFF;border:1px solid #EADCE0;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.carousel-wrap{display:flex;align-items:center;gap:12px}
+.carousel{display:flex;gap:18px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:14px;width:100%}
+.slide-btn{background:#231D20;color:#FFF;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;flex-shrink:0;font-weight:700}
+.slide-btn:hover{background:#B85D78}
+.card{min-width:295px;max-width:315px;background:#FFF;border:1px solid #EADCE0;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
 .card h3{margin:6px 0 10px;font-family:'Cormorant Garamond',serif;font-size:1.35rem;line-height:1.2}
 .card p{font-size:.86rem;color:#5A4D52;margin:0 0 16px}
 .clink{background:none;border:none;padding:0;color:#B85D78;font-weight:700;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-align:left}
@@ -59,7 +62,7 @@ canvas{width:100%;height:240px;background:#FAF3F5;border-radius:12px;border:1px 
 </head>
 <body>
 <nav>
-  <div class="brand" data-go="home">SIGNAL <span>&amp;</span> NOISE</div>
+  <div class="brand" data-go="home">SIGNAL <span>&amp;</span> SPAN</div>
   <div class="nav-links">
     <button class="nav-btn active" data-go="home">Home</button>
     <button class="nav-btn" data-go="design">Design Statement</button>
@@ -73,25 +76,37 @@ canvas{width:100%;height:240px;background:#FAF3F5;border-radius:12px;border:1px 
 <div id="page-home" class="page active">
   <div class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">ENGL 62 Final Synthesis Project &bull; Science, Data &amp; Wellness Rhetoric</div>
+      <div class="eyebrow">Signal &amp; Span Podcast &bull; ENGL 62 Final Synthesis Project</div>
       <h1>Decoding the Longevity Economy</h1>
-      <p>Originally coined by economists to describe the financial power and healthcare needs of adults over fifty, the "longevity economy" has been reimagined by Silicon Valley. Today, consumer platforms sell extensive blood panels, biological age clocks, and predictive AI apps that promise to slow cellular aging—often hiding statistical noise behind sleek dashboards.</p>
+      <p>Welcome to <em>Signal &amp; Span</em>, a podcast exploring consumer health technology, scientific communication, and modern wellness culture. Originally coined by economists to describe the financial power of adults over fifty, the longevity economy has been reimagined by Silicon Valley as an individualized optimization project—often hiding statistical noise behind sleek dashboards.</p>
       <button class="btn-p" data-go="podcast">Listen to Episode 01 &rarr;</button>
       <button class="btn-o" data-go="design">Read Design Statement</button>
     </div>
   </div>
   <div class="sec">
-    <div class="eyebrow">Explore the Project</div>
-    <div class="carousel">
-      <div class="card"><div><div class="eyebrow">Episode 01 &bull; 20 Min</div><h3>Selling Certainty: Function Health, Don't Die &amp; January AI</h3><p>An audio deep dive unpacking how three longevity platforms turn noisy biological data into persuasive dashboards.</p></div><button class="clink" data-go="podcast">Listen &amp; Timestamps &rarr;</button></div>
-      <div class="card"><div><div class="eyebrow">Interactive Model</div><h3>Signal vs. Noise: Biomarker &amp; Prediction Tracker</h3><p>Test how running 160 biomarkers guarantees false alarms—and compare app glucose curves against real variability.</p></div><button class="clink" data-go="sim">Launch Simulator &rarr;</button></div>
-      <div class="card"><div><div class="eyebrow">Research Synthesis</div><h3>22-Source Literature Review</h3><p>Bridging macroeconomics, wellness sociology, and systems biology to evaluate biological age clocks.</p></div><button class="clink" data-go="lit">Read Literature Review &rarr;</button></div>
+    <div class="eyebrow">Featured Episodes &amp; Companion Modules</div>
+    <div class="carousel-wrap">
+      <button class="slide-btn" id="prevSlide">&larr;</button>
+      <div class="carousel" id="track">
+        <div class="card"><div><div class="eyebrow">Episode 01 &bull; 20 Min</div><h3>Selling Certainty: Function Health, Don't Die &amp; January AI</h3><p>An audio deep dive unpacking how three longevity platforms turn noisy biological data into persuasive dashboards.</p></div><button class="clink" data-go="podcast">Listen &amp; Timestamps &rarr;</button></div>
+        <div class="card"><div><div class="eyebrow">Interactive Model</div><h3>Signal vs. Noise: Biomarker &amp; Prediction Tracker</h3><p>Test how running 160 biomarkers guarantees false alarms—and compare app glucose curves against real variability.</p></div><button class="clink" data-go="sim">Launch Simulator &rarr;</button></div>
+        <div class="card"><div><div class="eyebrow">Research Synthesis</div><h3>22-Source Literature Review</h3><p>Bridging macroeconomics, wellness sociology, and systems biology to evaluate biological age clocks.</p></div><button class="clink" data-go="lit">Read Literature Review &rarr;</button></div>
+        <div class="card"><div><div class="eyebrow">Episode 02 &bull; Coming Soon</div><h3>The Wearable Sleep &amp; Recovery Score Trap</h3><p>Examining how consumer rings and wristbands convert nightly sleep architecture into daily readiness grades.</p></div><span style="font-size:.72rem;color:#9A898F;font-weight:700">IN PRODUCTION</span></div>
+      </div>
+      <button class="slide-btn" id="nextSlide">&rarr;</button>
     </div>
   </div>
 </div>
 
-<div id="page-design" class="page">
-  <div class="essay">
-    <div class="eyebrow">Part B &bull; Intentionality &amp; Design Statement</div>
-    <h2>Project Vision &amp; Rhetorical Framework</h2>
-    <p>For my final synthesis project, I am exploring the rise of the consumer longevity economy, specifically examining how preventative and personalized health technology platforms market extreme longevity routines to everyday people outside traditional hospital settings. Over the past few years, wealthy tech executives and venture capitalists have poured billions of dollars into direct-to-consumer companies that track sleep, nutrition, genetics, and blood biomarkers in the name of long-term health optimization. While these tools can offer genuine insights into preventative well-being, their marketing rhetoric often turns basic healthcare into an exclusive spending lifestyle that reshapes what normal self-care looks like. My project focuses on three prominent platforms in this space—Function Health, Bryan Johnson's Project Blueprint (<em>Don't Die</em>), and January AI—to investigate how their interfaces and messaging persuade consumers to treat biological aging as an ongoing commercial project.</p>
+<div id="page-design" class="page"><div class="essay" id="mount-design"></div></div>
+
+<div id="page-podcast" class="page">
+  <div class="sec" style="max-width:860px">
+    <div class="pod">
+      <div class="eyebrow" style="color:#E89EB3">Signal &amp; Span &bull; Episode 01</div>
+      <h2 style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:1.95rem">Selling Certainty: Function Health, Don't Die, and January AI</h2>
+      <p style="color:#DECED3;font-size:.94rem;margin:0">In our inaugural episode, we investigate how direct-to-consumer biotech platforms package aging as an individualized optimization project—breaking down how sleek dashboards turn preventative medicine into a luxury lifestyle while hiding false-positive rates, technical noise, and biological uncertainty.</p>
+      <div class="pbox"><p style="margin:0;font-size:.86rem;color:#E89EB3">[Paste Your Spotify / SoundCloud / YouTube Audio Embed Code Here]</p></div>
+    </div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.45rem;margin-bottom:8px">Episode Chapter Timestamps</h3>
+    <div class="ts"><b>00:00</b><span>Introduction: How the Longevity Economy Pivoted to Consumer Tech</span></div>
