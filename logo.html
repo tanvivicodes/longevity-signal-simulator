@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#eee;display:flex;flex-direction:column;align-items:center;padding:30px;font-family:sans-serif">
+<canvas id="c" width="1400" height="1400" style="width:420px;height:420px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.15)"></canvas>
+<button id="dl" style="margin-top:20px;padding:14px 28px;background:#231D20;color:#fff;border:none;border-radius:30px;font-weight:700;cursor:pointer;letter-spacing:.1em">DOWNLOAD COVER.PNG (1400x1400)</button>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,1400,1400);
+g.addColorStop(0,'#F9EEF1');g.addColorStop(.55,'#FDFBFA');g.addColorStop(1,'#F2DFE5');
+x.fillStyle=g;x.fillRect(0,0,1400,1400);
+x.strokeStyle='#EADCE0';x.lineWidth=4;x.strokeRect(56,56,1288,1288);
+x.fillStyle='#B85D78';x.font='700 30px sans-serif';x.textAlign='center';
+x.fillText('HEALTH  •  DATA  •  WELLNESS RHETORIC',700,450);
+x.fillStyle='#231D20';x.font='600 155px Georgia,serif';
+x.fillText('Signal & Span',700,660);
+x.strokeStyle='#B85D78';x.lineWidth=7;x.beginPath();
+for(let i=0;i<=700;i++){
+  const px=350+i,amp=i<420?48*Math.sin((i/420)*Math.PI):0,py=790+amp*Math.sin(i*0.045);
+  i===0?x.moveTo(px,py):x.lineTo(px,py);
+}
+x.stroke();
+x.fillStyle='#6E5E64';x.font='500 34px sans-serif';
+x.fillText('DECODING MODERN HEALTH & BIOTECH',700,940);
+document.getElementById('dl').onclick=()=>{
+  const a=document.createElement('a');a.download='cover.png';a.href=c.toDataURL('image/png');a.click();
+};
+</script>
+</body>
+</html>
