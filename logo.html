@@ -10,17 +10,19 @@ g.addColorStop(0,'#F9EEF1');g.addColorStop(.55,'#FDFBFA');g.addColorStop(1,'#F2D
 x.fillStyle=g;x.fillRect(0,0,1400,1400);
 x.strokeStyle='#EADCE0';x.lineWidth=4;x.strokeRect(56,56,1288,1288);
 x.fillStyle='#B85D78';x.font='700 30px sans-serif';x.textAlign='center';
-x.fillText('HEALTH  •  DATA  •  WELLNESS RHETORIC',700,450);
-x.fillStyle='#231D20';x.font='600 155px Georgia,serif';
-x.fillText('Signal & Span',700,660);
+x.fillText('SIGNAL & SPAN  •  EPISODE 01',700,420);
+x.fillStyle='#231D20';x.font='600 135px Georgia,serif';
+x.fillText('Selling Certainty',700,610);
+x.fillStyle='#5A4D52';x.font='italic 64px Georgia,serif';
+x.fillText('Can longevity be bought?',700,720);
 x.strokeStyle='#B85D78';x.lineWidth=7;x.beginPath();
 for(let i=0;i<=700;i++){
-  const px=350+i,amp=i<420?48*Math.sin((i/420)*Math.PI):0,py=790+amp*Math.sin(i*0.045);
+  const px=350+i,amp=i<420?44*Math.sin((i/420)*Math.PI):0,py=850+amp*Math.sin(i*0.045);
   i===0?x.moveTo(px,py):x.lineTo(px,py);
 }
 x.stroke();
-x.fillStyle='#6E5E64';x.font='500 34px sans-serif';
-x.fillText('DECODING MODERN HEALTH & BIOTECH',700,940);
+x.fillStyle='#6E5E64';x.font='500 30px sans-serif';
+x.fillText('FUNCTION HEALTH  •  DON\'T DIE  •  JANUARY AI',700,990);
 document.getElementById('dl').onclick=()=>{
   const a=document.createElement('a');a.download='cover.png';a.href=c.toDataURL('image/png');a.click();
 };
